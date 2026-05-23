@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Impact Lab — Brainstorm Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340..640&family=Newsreader:ital,opsz,wght@0,6..72,380..560;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7; --ink:#1c1a17; --muted:#5f5849; --rule:#cbc1ad;
+    --accent:#7a1f1a; --accent2:#1f4a3f; --card:#fffdf8; --good:#1f4a3f;
+    --warn:#9a6b00; --risk:#7a1f1a;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:18px;line-height:1.55;
+    font-optical-sizing:auto;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(122,31,26,.3)}
+  .mono{font-family:"IBM Plex Mono",monospace}
+
+  /* Masthead */
+  header.masthead{border-bottom:3px double var(--ink);padding:34px 0 18px;margin-top:18px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  h1.title{font-family:"Fraunces",serif;font-weight:560;font-size:clamp(34px,6vw,62px);
+    line-height:1.02;margin:.28em 0 .12em;letter-spacing:-.01em}
+  .standfirst{font-size:20px;color:var(--muted);max-width:780px;font-style:italic}
+
+  /* Nav */
+  nav.toc{position:sticky;top:0;background:rgba(246,241,231,.94);backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--rule);z-index:10;padding:10px 0}
+  nav.toc .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+  nav.toc a{border:0;color:var(--ink);opacity:.7}
+  nav.toc a:hover{opacity:1;color:var(--accent)}
+  nav.toc .tag{color:var(--muted)}
+
+  section{padding:40px 0;border-bottom:1px solid var(--rule)}
+  h2.sec{font-family:"Fraunces",serif;font-weight:520;font-size:clamp(26px,4vw,40px);
+    margin:0 0 6px;letter-spacing:-.01em}
+  h3{font-family:"Fraunces",serif;font-weight:500;font-size:21px;margin:30px 0 8px}
+  .label{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .lede{font-size:21px;line-height:1.5}
+  p{margin:.5em 0 .9em}
+  blockquote{margin:14px 0;padding:14px 20px;border-left:3px solid var(--accent);
+    background:var(--card);font-style:italic;font-size:19px}
+  ul{margin:.4em 0 1em;padding-left:1.2em}
+  li{margin:.3em 0}
+
+  /* SDG chips */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.05em;
+    padding:4px 10px;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--muted)}
+
+  /* Evidence stat row */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--rule);padding:14px 16px;border-radius:6px}
+  .stat .n{font-family:"Fraunces",serif;font-weight:560;font-size:30px;line-height:1;color:var(--accent2)}
+  .stat .l{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.3}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15.5px;background:var(--card)}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  th{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:rgba(0,0,0,.02)}
+  .rec td:first-child{font-weight:600}
+
+  /* approach cards */
+  .approaches{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+  .appr{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px}
+  .appr.win{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2)}
+  .appr h4{font-family:"Fraunces",serif;font-weight:520;font-size:18px;margin:0 0 4px}
+  .appr .pick{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent2);font-weight:500}
+  .appr p{font-size:15px;margin:.4em 0}
+  .appr .pro{color:var(--good)} .appr .con{color:var(--risk)}
+
+  /* coherence read */
+  .coh{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+  .dim{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px}
+  .dim h5{margin:0 0 4px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .dim .v{font-size:13px;font-weight:600;margin-bottom:6px}
+  .v.ok{color:var(--good)} .v.watch{color:var(--warn)} .v.risk{color:var(--risk)}
+  .dim p{font-size:14px;margin:0;color:var(--muted)}
+
+  .callout{background:#fffaf0;border:1px solid #e6cf9a;border-radius:8px;padding:16px 18px;margin:16px 0}
+  .callout .label{color:var(--warn)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr}}
+  footer{padding:36px 0 60px;color:var(--muted);font-size:14px}
+  .filemap{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--card);
+    border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow:auto}
+  @media print{nav.toc{position:static}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">
+      <span>Claude Impact Lab · SDG Hackathon · Melbourne</span>
+      <span>Brainstorm Brief · 23 May 2026</span>
+    </div>
+    <h1 class="title">Two civic concepts,<br>one engine.</h1>
+    <p class="standfirst">Both route a Melburnian from a moment of need to the right real-world place — open now, reachable without a car, with a do-this-next step. Grounded in live City of Melbourne open data. Built on the MyBlock architecture: a shared core behind a web app and an MCP surface.</p>
+  </header>
+</div>
+
+<nav class="toc"><div class="wrap">
+  <span class="tag">Jump:</span>
+  <a href="#context">Context</a>
+  <a href="#opennow">① OpenNow</a>
+  <a href="#loop">② Loop</a>
+  <a href="#engine">One engine</a>
+  <a href="#next">Next step</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- CONTEXT -->
+<section id="context">
+  <div class="label">The framing that shaped both ideas</div>
+  <h2 class="sec">Demand says one thing. Supply does another.</h2>
+  <p class="lede">The hackathon's headline dataset (Glow) is a <strong>demand signal</strong> — what ~3,500 Victorians say they prioritise across the 17 SDGs. The City of Melbourne open-data API is the <strong>supply side</strong> — what the city actually provides. The strongest civic-benefit move is to close the gap between them: serve the citizen <em>and</em> quietly reveal where the institution's behaviour matches its goals.</p>
+  <p>We held both concepts against the <strong>Civic Coherence Lens</strong> (agency · reciprocity · alignment · signal integrity) — does the tool <em>land</em> for the person in front of it, not just work technically? The deciding criterion throughout was <strong>strongest personal agency</strong>: the tool must end in a do-able action, not another chart.</p>
+  <div class="callout">
+    <div class="label">Design principle carried into both</div>
+    <strong>Signal integrity is the dimension we defend.</strong> These tools speak to people in a moment of need. A false “open now”, or an over-claimed impact number, is worse than no answer. Every concept carries a <span class="mono">call-to-confirm</span> layer (phone present in 93% of records) and labels every estimate as an estimate.
+  </div>
+</section>
+
+<!-- OPENNOW -->
+<section id="opennow">
+  <div class="label">Concept ① · Recommended lead</div>
+  <h2 class="sec">OpenNow Melbourne</h2>
+  <div class="chips"><span class="chip">SDG 1 No Poverty</span><span class="chip">SDG 3 Good Health</span><span class="chip">SDG 10 Reduced Inequalities</span><span class="chip">Working slug: opennow-melbourne</span></div>
+  <blockquote>A Melbourne resident in a moment of need — often after hours, often without a car — needs to find support that is actually <strong>open and reachable right now</strong>, because the alternatives assume 9-to-5, assume a car, and bury hours in PDFs — but the live data to answer it already sits unused in the City of Melbourne API.</blockquote>
+
+  <h3>What the live data proved</h3>
+  <div class="stats">
+    <div class="stat"><div class="n">27%</div><div class="l">of services open Saturday</div></div>
+    <div class="stat"><div class="n">19%</div><div class="l">open Sunday</div></div>
+    <div class="stat"><div class="n">15%</div><div class="l">open on public holidays</div></div>
+    <div class="stat"><div class="n">93%</div><div class="l">list a phone number (the safety layer)</div></div>
+  </div>
+  <p>The safety net is largely shut exactly when a person is most alone with a crisis — so the tool serves the citizen <em>and</em> exposes the after-hours gap. Categories map cleanly to human need: <span class="mono">Food · Accommodation · Mental health · Drug &amp; Alcohol · Needle Exchange · Showers/Laundry · Clothes &amp; Blankets · Legal/Financial · Tenancy · Hospitals</span>.</p>
+
+  <h3>Jobs-to-be-Done</h3>
+  <ul>
+    <li><strong>Core job:</strong> get the specific help I need — now, near me, reachable, affordable — and tell me exactly what to do next.</li>
+    <li><strong>Trigger:</strong> acute need, frequently evenings/weekends, frequently no car, often low battery — so speed and clarity decide everything.</li>
+    <li><strong>Alternatives fail:</strong> Google returns businesses not the safety net; PDF directories are static and untimed; one hotline assumes you know which.</li>
+  </ul>
+
+  <h3>Approaches considered</h3>
+  <div class="approaches">
+    <div class="appr win">
+      <div class="pick">★ Recommended</div>
+      <h4>A · “Open Now” companion</h4>
+      <p>State a need + location + constraints → small ranked, open-now, reachable, low-cost shortlist + a next step. Web + MCP.</p>
+      <p class="pro">+ Highest agency &amp; reciprocity; data is purpose-built; simplest honest demo.</p>
+      <p class="con">− Hours accuracy is safety-critical → call-to-confirm mandatory.</p>
+    </div>
+    <div class="appr">
+      <h4>B · Coherence Map</h4>
+      <p>Overlay where services exist vs where need is → surface service deserts &amp; coverage gaps.</p>
+      <p class="pro">+ Strongest systemic narrative; advocacy evidence.</p>
+      <p class="con">− Thin personal agency; leans on stale demographics.</p>
+    </div>
+    <div class="appr">
+      <h4>C · “After Hours”</h4>
+      <p>Reframe around time — “it’s 9pm Sunday, what’s open?” — gap as headline.</p>
+      <p class="pro">+ Memorable demo; uses the unique per-day-hours field.</p>
+      <p class="con">− Leads with accountability over the citizen → fold into A.</p>
+    </div>
+  </div>
+
+  <h3>Recommendation</h3>
+  <p>Build <strong>A</strong>, with C’s time-axis as a built-in capability (“open now” <em>is</em> the time axis) and B’s map as an optional zoom-out. It wins on personal agency — it ends in a do-able next step for a real person, not a chart. A natural co-primary user: the <strong>frontline worker or friend searching on someone’s behalf</strong> via the MCP surface — which sidesteps the “will a person in acute crisis reach a web app?” risk.</p>
+
+  <h3>Civic Coherence read</h3>
+  <div class="coh">
+    <div class="dim"><h5>Agency</h5><div class="v ok">Coherent</div><p>Chooses need + constraints, leaves with an action. Always offer a fallback so a filter never dead-ends.</p></div>
+    <div class="dim"><h5>Reciprocity</h5><div class="v ok">Coherent</div><p>Reachable help for almost no data. Keep it login-free.</p></div>
+    <div class="dim"><h5>Alignment</h5><div class="v watch">At risk → mitigated</div><p>Live hours beat stale stats, but published hours drift → last-updated + call-to-confirm.</p></div>
+    <div class="dim"><h5>Signal integrity</h5><div class="v risk">The one to watch</div><p>A wrong “open” is the failure mode. “Published hours”, never a guarantee; explicit “nothing open now” state.</p></div>
+  </div>
+
+  <h3>Top risks</h3>
+  <table>
+    <tr><th>Assumption</th><th>Risk</th><th>Confidence</th><th>Action</th></tr>
+    <tr><td>Hours accurate enough to claim “open now”</td><td>High · safety</td><td>Med</td><td>Mitigate: call-to-confirm, “published hours” framing</td></tr>
+    <tr><td>Enough weekend/holiday hours to be meaningful</td><td>High</td><td>High (verified)</td><td>Accept — the sparsity <em>is</em> the story</td></tr>
+    <tr><td>Person in crisis reaches the tool</td><td>High</td><td>Med</td><td>Design the helper/MCP path as co-primary</td></tr>
+    <tr><td><span class="mono">cost</span> field reliable for “free”</td><td>Med</td><td>Low (12/100)</td><td>Don’t drive “free” from it; rely on dataset framing</td></tr>
+  </table>
+</section>
+
+<!-- LOOP -->
+<section id="loop">
+  <div class="label">Concept ② · Circular-economy angle</div>
+  <h2 class="sec">Loop Melbourne <span style="font-size:.6em;color:var(--muted)">— “Don’t Bin It”</span></h2>
+  <div class="chips"><span class="chip">SDG 12 Responsible Consumption</span><span class="chip">Shares OpenNow’s core engine</span><span class="chip">Working slug: loop-melbourne</span></div>
+  <blockquote>A Melbourne resident about to throw something away — food, clothes, blankets, usable goods — needs the nearest place that will take it for <strong>reuse instead of landfill</strong>, open now and reachable — and needs to <strong>see the diversion mattered</strong>, not just be told “recycling is good”.</blockquote>
+  <p>The civic insight: circular behaviour fails at the <em>moment of disposal</em>, not from lack of goodwill. If the reuse option isn’t as fast as the bin, the bin wins. The differentiating hook is an <strong>“impact receipt”</strong> — ≈ kg kept from landfill, ≈ kg CO₂e avoided — turning an abstract SDG into a number the resident earned.</p>
+
+  <div class="callout">
+    <div class="label">Honest data note — this is the brainstorm’s central tension</div>
+    City of Melbourne’s citizen-facing reuse data is <strong>thin</strong>: ~30 redistribution points (Food: 20, Clothes &amp; Blankets: 10) in the support-services set. Rich circular data exists (<span class="mono">environmental-resources-consumed</span>, 9,474 rows of council greenhouse gases) but it’s the city’s <em>own</em> footprint, not citizen-actionable. The genuine fork: <strong>agency-rich but data-thin</strong> (citizen router) vs <strong>data-rich but agency-poor</strong> (council accountability).
+  </div>
+
+  <h3>Approaches considered</h3>
+  <div class="approaches">
+    <div class="appr win">
+      <div class="pick">★ Recommended</div>
+      <h4>A · “Don’t Bin It” router</h4>
+      <p>Item-type in → nearest open-now reuse point + next step + impact receipt. Same engine as OpenNow.</p>
+      <p class="pro">+ Highest agency; impact receipt is a payoff directories lack; near-total architectural reuse.</p>
+      <p class="con">− Thin coverage (~30 points) → scope demo to Food + Clothes/Blankets.</p>
+    </div>
+    <div class="appr">
+      <h4>B · “Is the City Circular?”</h4>
+      <p>Visualise council resource use + greenhouse gases + Degraves diversion — does the institution practise what it asks?</p>
+      <p class="pro">+ Rich, defensible data; strong Alignment narrative.</p>
+      <p class="con">− Low personal agency — a dashboard, not an action.</p>
+    </div>
+    <div class="appr">
+      <h4>C · “Loop Receipt”</h4>
+      <p>Lead with the impact receipt; gamify diversion, router as the means.</p>
+      <p class="pro">+ Emotionally sticky; foregrounds reciprocity.</p>
+      <p class="con">− Estimates carry the whole UX → over-claim risk → fold into A.</p>
+    </div>
+  </div>
+
+  <h3>Recommendation</h3>
+  <p>Build <strong>A</strong> — it keeps faith with the personal-agency criterion and is the cheapest possible second build because it <strong>reuses OpenNow’s entire engine</strong>; the difference is the lens and the impact receipt. The honest move is to <em>name</em> the thinness: scope the live demo to where coverage is real, present everything as Melbourne CoM data, and frame broader item coverage as the next step. <strong>Fallback:</strong> if reuse coverage proves too thin to carry the citizen story, pivot to B (rich council-footprint mirror) — same datasets, still SDG 12.</p>
+
+  <h3>Civic Coherence read</h3>
+  <div class="coh">
+    <div class="dim"><h5>Agency</h5><div class="v ok">Coherent</div><p>Choose an item, leave with a reuse destination + action. Guard against empty results outside strong categories.</p></div>
+    <div class="dim"><h5>Reciprocity</h5><div class="v ok">Strong, distinctively</div><p>The impact receipt returns visible value for almost no data — provided it stays honest.</p></div>
+    <div class="dim"><h5>Alignment</h5><div class="v watch">At risk → mitigated</div><p>Live hours match reality; the estimate layer is where alignment can break — keep it transparent.</p></div>
+    <div class="dim"><h5>Signal integrity</h5><div class="v risk">Watch, doubly</div><p>Both “open now” <em>and</em> “≈ CO₂ avoided” must never over-claim. Label estimates; show the basis.</p></div>
+  </div>
+
+  <h3>Top risks</h3>
+  <table>
+    <tr><th>Assumption</th><th>Risk</th><th>Confidence</th><th>Action</th></tr>
+    <tr><td>CoM-only data has enough reuse points to feel useful</td><td>High · concept-defining</td><td>Low (~30)</td><td>Confront: scope to strong categories; or pivot to B</td></tr>
+    <tr><td>Avoided-CO₂ estimates are defensible</td><td>High · over-claim</td><td>Med</td><td>Label “estimate”, show Degraves-ratio basis</td></tr>
+    <tr><td>Residents check a tool <em>before</em> binning</td><td>High</td><td>Med</td><td>Design for the declutter/move moment + MCP helper</td></tr>
+  </table>
+</section>
+
+<!-- ENGINE -->
+<section id="engine">
+  <div class="label">Why these are two lenses, not two projects</div>
+  <h2 class="sec">One engine, two lenses.</h2>
+  <div class="twocol">
+    <div>
+      <p>Both concepts answer the same structural question — <em>“route me from a need to the right open, reachable place near me, and tell me what to do next”</em> — over the same City of Melbourne support-services dataset. They differ only in the <strong>lens</strong>:</p>
+      <ul>
+        <li><strong>OpenNow</strong> — crisis support (SDG 1/3/10). Lens: <em>get help</em>.</li>
+        <li><strong>Loop</strong> — reuse/redistribution (SDG 12). Lens: <em>give / divert</em>, plus an impact receipt.</li>
+      </ul>
+      <p>Recommendation for the PRD: <strong>spec one parameterised core engine + two front-end lenses</strong>, not two divergent builds. OpenNow is the stronger lead (richer data, higher stakes); Loop is the cheap, high-leverage second concept that proves the engine generalises.</p>
+    </div>
+    <div>
+      <div class="label">Shared architecture (from MyBlock)</div>
+      <div class="filemap">@core   shared civic-data engine<br>        ├ geocode (Nominatim)<br>        ├ CoM Opendatasoft client<br>        ├ open-now hours parser  ← new<br>        └ reachability + ranking<br>apps/web   Next.js · broadsheet UI<br>apps/mcp   stdio tools (helper path)<br><br>lens: opennow | loop  ← parameter</div>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">No CLI surface (dropped). Every fact + estimate source-cited. Editorial Civic Broadsheet design language.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section id="next">
+  <div class="label">Where this goes next</div>
+  <h2 class="sec">Recommended next step</h2>
+  <p>Both brainstorms are written to <span class="mono">docs/planning/</span> and ready for the PRD stage:</p>
+  <div class="filemap">docs/planning/2026-05-23-brainstorm.md            · OpenNow (concept ①)<br>docs/planning/2026-05-23-brainstorm-circular.md   · Loop (concept ②)</div>
+  <p style="margin-top:14px">Run <span class="mono">/ryan-prd</span> from the project directory to turn the chosen concept into a hyper-detailed spec. <strong>Spec the shared engine once, two lenses</strong> — don’t let the cores diverge.</p>
+</section>
+
+<footer>
+  <p>Claude Impact Lab — SDG Hackathon · Melbourne · 23 May 2026. Concepts grounded in live City of Melbourne open data (Opendatasoft v2.1); demographic demand context from the Glow SDG dataset (hackathon use only). Read against the Civic Coherence Lens (Divergent Kind) — a qualitative way of seeing, not a score. Prepared for team review.</p>
+</footer>
+
+</div>
+</body>
+</html>

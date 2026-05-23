@@ -1,4 +1,4 @@
-.main { max-width: 72ch; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.main { max-width: 80ch; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
 .queryEcho { margin: 1.5rem 0 1rem; }
 .h2 { font-family: var(--font-fraunces); font-weight: 500; font-size: 1.6rem; margin: 0 0 0.4rem; }
 .h2 em { font-family: var(--font-plex-mono); font-style: normal; font-size: 1rem; color: var(--ink-muted); }

@@ -3,3 +3,31 @@
 .title { font-family: var(--font-fraunces); font-size: clamp(2.6rem, 6vw, 4.2rem); letter-spacing: 0.02em; margin: 0.25rem 0 0.5rem; color: var(--ink); }
 .rule { height: 4px; background: var(--accent); width: 100%; }
 .subline { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.5rem; font-family: var(--font-newsreader); font-style: italic; color: var(--ink-muted); }
+.nav { display: flex; align-items: baseline; gap: 1.2rem; }
+
+/* Base nav link — muted by default; tab gets its accent colour only when active. */
+.navLink {
+  font-family: var(--font-plex-mono);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+.navLink:hover { color: var(--ink); }
+
+/* Active states — colour-coded per path so the active tab is unmistakable. */
+.navGive.navActive {
+  color: var(--recovery-green);
+  border-bottom-color: var(--recovery-green);
+  font-weight: 600;
+}
+.navFind.navActive {
+  color: var(--recovery-green);
+  border-bottom-color: var(--recovery-green);
+  font-weight: 600;
+}

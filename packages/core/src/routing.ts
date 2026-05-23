@@ -65,7 +65,12 @@ export function openNowOrUnknown(now: Date, hours: WeeklyHours | undefined): Ope
 export function routeDestinations(input: RouteInput): RouteOutput {
   const radius = input.radiusMeters ?? 8000;
   const now = input.now ?? new Date();
-  const isElectrical = input.category.startsWith("ewaste.");
+  const ELECTRICAL_CATEGORIES: Category[] = [
+    "ewaste.phone", "ewaste.battery", "ewaste.large-appliance",
+    "ewaste.small-appliance", "ewaste.cables",
+    "tools.power-tool", "tools.cleaning-appliance"
+  ];
+  const isElectrical = ELECTRICAL_CATEGORIES.includes(input.category);
 
   // 1. accepts-this-category filter
   const accepts = input.anchors.filter((a) => a.acceptedCategories.includes(input.category));

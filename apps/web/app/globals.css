@@ -31,3 +31,10 @@ body {
   transition: background 280ms ease, color 280ms ease;
 }
 h1, h2, h3 { font-family: var(--font-fraunces), Georgia, serif; font-weight: 580; color: var(--ink); }
+
+/* Leaflet base — markers ship as CSS-built divIcons, no default icon URLs needed */
+.leaflet-container { background: var(--paper-soft); font-family: var(--font-newsreader); }
+.leaflet-popup-content-wrapper { background: var(--paper); color: var(--ink); border-radius: 0; border: 1px solid var(--rule); }
+.leaflet-popup-tip { background: var(--paper); }
+.loop-marker-official  { width: 12px; height: 12px; border-radius: 50%; background: transparent; border: 2px solid var(--ink); box-sizing: border-box; }
+.loop-marker-community { width: 12px; height: 12px; border-radius: 50%; background: var(--recovery-green); border: 2px solid var(--recovery-green); box-sizing: border-box; }

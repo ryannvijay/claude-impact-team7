@@ -28,7 +28,6 @@ export function ItemPicker() {
             onClick={() => { setTop(k); setLeaf(null); }}
           >
             {TAXONOMY[k].label}
-            {TAXONOMY[k].hero && <span className={styles.heroTag}>Hero</span>}
           </button>
         ))}
       </fieldset>

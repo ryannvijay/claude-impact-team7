@@ -53,7 +53,13 @@ const TABLE: Partial<Record<Category, Row>> = {
     massKg: 2,
     keptInUse:         { low: 30, high: 50, unit: "kg CO2e" },
     materialRecovered: { low: 2,  high: 5,  unit: "kg CO2e" },
-    basis: [SOURCES["mdpi2024"]!]
+    basis: [SOURCES["mdpi2024"]!, SOURCES["rightToRepairAU"]!]
+  },
+  "tools.cleaning-appliance": {
+    massKg: 4,
+    keptInUse:         { low: 30, high: 55, unit: "kg CO2e" },
+    materialRecovered: { low: 3,  high: 8,  unit: "kg CO2e" },
+    basis: [SOURCES["mdpi2024"]!, SOURCES["rightToRepairAU"]!]
   }
 };
 
@@ -66,9 +72,13 @@ export function estimateImpact(input: ImpactInput): ImpactResult {
   if (!row) {
     // Edge case 6: item not in conversion table → mass-line-only, omit both tiers.
     const fallbackMass =
-      input.category === "goods.furniture" ? 15 :
-      input.category === "goods.textiles"  ? 1  :
-      input.category === "goods.misc"      ? 2  : 1;
+      input.category === "goods.furniture"   ? 15  :
+      input.category === "goods.textiles"    ? 1   :
+      input.category === "goods.misc"        ? 2   :
+      input.category === "tools.hand-tool"   ? 0.5 :
+      input.category === "tools.garden-tool" ? 3   :
+      input.category === "tools.ladder"      ? 6   :
+      input.category === "appliances.small"  ? 2   : 1;
     return {
       massKg: fallbackMass * qty,
       basis: [SOURCES["epaLevy"]!],

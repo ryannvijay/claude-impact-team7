@@ -25,5 +25,10 @@ export const SOURCES: Record<string, Source> = {
     id: "greenAgendaR2R",
     label: "Green Agenda — Right to Repair / Australian e-waste tonnage",
     url: "https://greenagenda.org.au/"
+  },
+  rightToRepairAU: {
+    id: "rightToRepairAU",
+    label: "Right to Repair Australia — repair vs replace embodied impact, tools & appliances",
+    url: "https://righttorepair.org.au/"
   }
 };

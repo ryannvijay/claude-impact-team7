@@ -1,4 +1,50 @@
-.main { max-width: 72ch; margin: 0 auto; padding: 3rem 1.5rem; }
-.lede { font-family: var(--font-newsreader); font-size: 1.125rem; line-height: 1.6; color: var(--ink); }
-.dropcap { font-family: var(--font-fraunces); font-weight: 580; font-size: 3.25rem; float: left; line-height: 0.9; padding-right: 0.4rem; color: var(--loop-orange); }
+.main { max-width: 80ch; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+/* Hero — mirrors /give hero structure for cross-tab consistency; loop-orange instead of recovery-green. */
+.hero {
+  margin: 1.5rem 0 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.heroText { margin-bottom: 1rem; }
+.kicker {
+  font-family: var(--font-plex-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--loop-orange);
+  margin-bottom: 0.5rem;
+}
+.h1 {
+  font-family: var(--font-fraunces);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+}
+.lede {
+  font-family: var(--font-newsreader);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 55ch;
+  margin: 0;
+}
+.heroPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--loop-orange);
+  font-family: var(--font-plex-mono);
+  font-size: 0.75rem;
+  color: var(--loop-orange);
+  margin-top: 1rem;
+}
+.pillIcon { font-size: 1rem; }
+.pillText {}
 .placeholder { font-family: var(--font-plex-mono); font-size: 0.875rem; color: var(--ink-muted); margin-top: 2rem; }
+.tiles { margin-top: 3rem; border-top: 4px solid var(--accent); padding-top: 1.5rem; }
+.h2 { font-family: var(--font-fraunces); font-size: 1.4rem; margin: 0 0 0.3rem; }
+.note { font-family: var(--font-plex-mono); font-size: 0.78rem; color: var(--ink-muted); margin: 0 0 0.8rem; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }

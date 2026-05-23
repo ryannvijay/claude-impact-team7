@@ -10,17 +10,21 @@ Guidance for Claude Code working in this repository.
 
 ## Current state
 
-**Phase 01 not started.** See `docs/planning/plan/state.md` for the phase log.
+**MVP complete — all 7 phases done.** See `docs/planning/plan/state.md` for the full log. Demo path: `pnpm --filter @loop/web dev` → `/route?cat=tools.power-tool&loc=Brunswick`.
 
 ```
 docs/planning/2026-05-23-prd.md                  # BINDING spec
 docs/planning/2026-05-23-brainstorm-the-loop.md  # upstream brainstorm
 docs/planning/plan/state.md                      # Phase index — read first in every session
-docs/planning/plan/phases/phase-NN-*.md          # 7 self-contained execution docs
+docs/planning/plan/phases/phase-NN-*.md          # 8 self-contained execution docs
 ../claude-impact-lab/                            # sibling lab — fork primitives from here
 ```
 
 **Start every build session by reading `docs/planning/plan/state.md`.** Then read the current phase doc. Do not read the full PRD unless the phase doc directs you to.
+
+## Hero category
+
+**Tools & appliances** is the demo hero — `tools-appliances.hero = true`, ItemPicker renders Tools & appliances first, the canonical smoke test is **power-drill-near-Brunswick** (expect Brunswick Tool Library top, with a defined `keptInUse` range cited to MDPI 2024 + Right to Repair Australia). The microwave query is the second demo beat — still validates PAT-test routing. Phase 06 (MCP) tool descriptions and Claude Desktop demo prompts should foreground "tools, appliances, e-waste" in that order.
 
 ## The non-negotiable gate
 
@@ -46,11 +50,37 @@ docs/planning/plan/phases/phase-NN-*.md          # 7 self-contained execution do
 - **Accent 2 (secondary):** recovery-green `#2F9E44` — "kept in use" state, impact-receipt *preserved* tier, community-repair layer badge
 - Masthead reads **"THE LOOP"** — never mistakable for MyBlock. New decorative element vs lab: thin **loop/ring** flourish on the receipt seal + map legend.
 
-## Commands (planned — fork from lab scripts)
+## Commands
 
-- `pnpm install` · `pnpm -r build` · `pnpm -r test` · `pnpm dev`
-- Web: `pnpm --filter @loop/web dev` (run from repo root — pnpm resolves CWD to `apps/web`)
-- MCP: `node packages/mcp/dist/server.js`
+### Run the dev server (localhost)
+
+Run from the repo root (`projects/claude-impact/`):
+
+```powershell
+pnpm --filter @loop/web dev
+```
+
+App starts at **http://localhost:3000**. Pages to verify:
+- `/` — home (THE LOOP masthead, lede, nav)
+- `/route` — hero flow: pick a category → enter suburb → get ranked destinations + map + impact receipt
+- `/give` — P2P give board (lists open items, post form)
+
+The dev script already injects `NODE_TLS_REJECT_UNAUTHORIZED=0` via `cross-env` — no extra env var needed.
+
+### Other useful commands
+
+```powershell
+pnpm install              # install / sync workspace deps
+pnpm -r build             # build all packages (core → mcp → web)
+pnpm -r test              # run all tests (re-seed p2p after — see gotcha below)
+pnpm --filter @loop/mcp smoke   # smoke-test the MCP server dispatch surface
+node packages/mcp/dist/server.js  # run the MCP stdio server directly
+```
+
+### Re-seed p2p after tests
+
+`pnpm -r test` truncates `data/p2p/listings.json`. If the `/give` board is empty after a test run, restore the 3 seed items (bookshelf / kettle / cables) in that file.
+
 - Seed refresh (offline, manual): `pnpm refresh:anchors` → regenerates `data/anchors/official-recovery.csv`
 
 ## Environment gotchas (this machine — lab-proven, will recur)
@@ -70,6 +100,11 @@ docs/planning/plan/phases/phase-NN-*.md          # 7 self-contained execution do
 - **Root Antigravity `.gitignore` has `packages/` and `apps/` is blocked by `build/`.** New `packages/core/` and `apps/web/` directories are ignored by the root repo. Always use `git add -f <explicit-file-paths>` (not `git add -f packages/` which picks up `node_modules/`). List each source file or directory (`src/`, `test/`, `package.json`, `tsconfig.json`) individually. Never force-add a top-level directory with `-f`.
 - **`process.cwd()` is unreliable inside vitest.** vitest sets CWD to the package directory (e.g. `packages/core/`), not the monorepo root. Any module that reads from `data/` must use `import.meta.url` to anchor the path: `resolve(dirname(fileURLToPath(import.meta.url)), "../../../data/anchors")`. Never use `resolve(process.cwd(), "data/...")` in a module that will be consumed by tests.
 - **Headless Chrome + Next.js dev server chunk 404s.** For automated screenshots, always build + `next start`, not `next dev` — HMR re-stamps chunks between load and hydration.
+- **Leaflet `@types/leaflet` has no `.default` export.** `ReturnType<typeof import("leaflet")["default"]["map"]>` fails tsc. For typing the `map` variable in a `useEffect`, use `import type { Map as LeafletMap } from "leaflet"` at the top of the file and `let map: LeafletMap | null = null`.
+- **`import dynamic` vs `export const dynamic` conflict in Next.js pages.** If a page uses `export const dynamic = "force-dynamic"` AND needs `next/dynamic`, name the import `dynamicImport` (or any non-colliding name) to avoid a duplicate-identifier TS error.
+- **`next/dynamic` with `ssr: false` must live in a Client Component (Next.js 15).** Server Components cannot use `ssr: false` with `next/dynamic` — even via a renamed import. Solution: create a thin `"use client"` wrapper file (e.g. `EvidenceMapLazy.tsx`) that holds the dynamic import, then import the wrapper from the Server Component. See `apps/web/components/loop/map/EvidenceMapLazy.tsx`.
+- **`pnpm -r test` truncates `data/p2p/listings.json`.** The p2pStore tests use `beforeEach` to reset the file to `[]`. After every test run, manually re-seed the 3 demo items (bookshelf, kettle, cables) or the `/give` board will be empty. Future improvement: scope the test to a temp file.
+- **`p2pStore.ts` uses `import.meta.url`, not `process.cwd()`.** `pnpm --filter @loop/web dev` runs from `apps/web/`, so `process.cwd()` would resolve `data/p2p/listings.json` to `apps/web/data/p2p/listings.json` (wrong). Use `import.meta.url` (same pattern as `anchors.ts`) so the path anchors to `packages/core/src/` → `../../../data/p2p/listings.json` at the repo root.
 
 ## Honesty rails (alignment-critical — do NOT compromise)
 

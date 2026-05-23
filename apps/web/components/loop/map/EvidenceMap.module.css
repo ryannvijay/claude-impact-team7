@@ -1,0 +1,3 @@
+.wrap { position: relative; border: 1px solid var(--rule); margin: 1rem 0 0.5rem; background: var(--paper-soft); }
+.map { height: 320px; width: 100%; }
+.degrade { font-family: var(--font-plex-mono); font-size: 0.78rem; color: var(--ink-muted); padding: 0.6rem 0.8rem; border-top: 1px solid var(--rule); }

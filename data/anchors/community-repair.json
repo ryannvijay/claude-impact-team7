@@ -5,7 +5,7 @@
     "layer": "community",
     "coords": { "lat": -37.7671, "lon": 144.9608 },
     "suburb": "Brunswick",
-    "acceptedCategories": ["tools.power-tool", "tools.hand-tool", "ewaste.small-appliance", "appliances.small"],
+    "acceptedCategories": ["tools.power-tool", "tools.hand-tool", "tools.garden-tool", "tools.cleaning-appliance", "ewaste.small-appliance", "appliances.small"],
     "canPatTest": true,
     "pathwaysOffered": ["reuse", "repair"],
     "hours": {
@@ -28,7 +28,7 @@
     "layer": "community",
     "coords": { "lat": -37.7405, "lon": 145.0091 },
     "suburb": "Preston",
-    "acceptedCategories": ["ewaste.small-appliance", "ewaste.cables", "tools.hand-tool", "goods.textiles", "goods.misc"],
+    "acceptedCategories": ["ewaste.small-appliance", "ewaste.cables", "tools.power-tool", "tools.hand-tool", "goods.textiles", "goods.misc"],
     "canPatTest": true,
     "pathwaysOffered": ["repair"],
     "hours": {
@@ -38,7 +38,7 @@
     },
     "phone": "(03) 8470 8888",
     "url": "https://www.darebin.vic.gov.au/repaircafe",
-    "curatedNote": "Monthly drop-in repair sessions; verified PAT-capable through community-repair-network listing.",
+    "curatedNote": "Monthly drop-in repair sessions; takes power and hand tools, small appliances, electricals. PAT-capable.",
     "sourceUrl": "https://www.darebin.vic.gov.au/repaircafe"
   },
   {
@@ -47,7 +47,7 @@
     "layer": "community",
     "coords": { "lat": -37.8001, "lon": 144.9669 },
     "suburb": "Carlton",
-    "acceptedCategories": ["ewaste.small-appliance", "tools.hand-tool"],
+    "acceptedCategories": ["ewaste.small-appliance", "tools.power-tool", "tools.hand-tool", "tools.cleaning-appliance"],
     "canPatTest": false,
     "pathwaysOffered": ["repair", "reuse"],
     "hours": {
@@ -128,5 +128,70 @@
     "url": "https://www.merri-bek.vic.gov.au/",
     "curatedNote": "Council Saturday e-waste collection at Coburg depot. Recycling pathway only — not reuse.",
     "sourceUrl": "https://www.merri-bek.vic.gov.au/waste-and-environment/"
+  },
+  {
+    "id": "salvos-brunswick",
+    "name": "Salvos Stores — Brunswick",
+    "layer": "community",
+    "coords": { "lat": -37.7677, "lon": 144.9626 },
+    "suburb": "Brunswick",
+    "acceptedCategories": ["tools.hand-tool", "tools.garden-tool", "tools.ladder", "appliances.small", "goods.furniture", "goods.textiles", "goods.misc"],
+    "canPatTest": false,
+    "pathwaysOffered": ["reuse"],
+    "hours": {
+      "mon": { "open": "09:00", "close": "17:00" },
+      "tue": { "open": "09:00", "close": "17:00" },
+      "wed": { "open": "09:00", "close": "17:00" },
+      "thu": { "open": "09:00", "close": "17:00" },
+      "fri": { "open": "09:00", "close": "17:00" },
+      "sat": { "open": "09:00", "close": "17:00" },
+      "sun": null
+    },
+    "phone": "(03) 9387 1234",
+    "url": "https://www.salvos.org.au/find-a-store/",
+    "curatedNote": "Op shop; accepts hand tools, garden tools, ladders, household goods for reuse. Call ahead for bulky items. Electrical items not accepted without PAT — confirm before donating power tools.",
+    "sourceUrl": "https://www.salvos.org.au/find-a-store/"
+  },
+  {
+    "id": "brotherhood-fitzroy",
+    "name": "Brotherhood of St Laurence — Fitzroy",
+    "layer": "community",
+    "coords": { "lat": -37.7987, "lon": 144.9780 },
+    "suburb": "Fitzroy",
+    "acceptedCategories": ["tools.hand-tool", "tools.garden-tool", "appliances.small", "goods.furniture", "goods.textiles", "goods.misc"],
+    "canPatTest": false,
+    "pathwaysOffered": ["reuse"],
+    "hours": {
+      "mon": { "open": "09:00", "close": "17:00" },
+      "tue": { "open": "09:00", "close": "17:00" },
+      "wed": { "open": "09:00", "close": "17:00" },
+      "thu": { "open": "09:00", "close": "17:00" },
+      "fri": { "open": "09:00", "close": "17:00" },
+      "sat": { "open": "09:00", "close": "17:00" },
+      "sun": null
+    },
+    "phone": "(03) 9483 1183",
+    "url": "https://www.bsl.org.au/services/retail/",
+    "curatedNote": "Op shop arm of a registered charity. Accepts tools and household goods for reuse. Electrical items by discretion — call ahead; no PAT capability confirmed.",
+    "sourceUrl": "https://www.bsl.org.au/services/retail/"
+  },
+  {
+    "id": "repair-cafe-fitzroy",
+    "name": "Repair Café Fitzroy",
+    "layer": "community",
+    "coords": { "lat": -37.7990, "lon": 144.9783 },
+    "suburb": "Fitzroy",
+    "acceptedCategories": ["tools.power-tool", "tools.hand-tool", "tools.cleaning-appliance", "ewaste.small-appliance", "goods.textiles", "goods.misc"],
+    "canPatTest": false,
+    "pathwaysOffered": ["repair"],
+    "hours": {
+      "mon": null, "tue": null, "wed": null, "thu": null, "fri": null,
+      "sat": { "open": "10:00", "close": "13:00" },
+      "sun": null
+    },
+    "phone": null,
+    "url": "https://www.repaircafe.org/en/",
+    "curatedNote": "Community repair event; volunteers fix tools, appliances, clothing. No PAT-testing capability confirmed — unverified, set false per project policy. Confirm session dates before visiting.",
+    "sourceUrl": "https://www.repaircafe.org/en/find/"
   }
 ]

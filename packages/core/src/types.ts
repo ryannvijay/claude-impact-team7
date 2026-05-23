@@ -10,6 +10,9 @@ export type CategoryLeaf =
   | "ewaste.cables"
   | "tools.power-tool"
   | "tools.hand-tool"
+  | "tools.garden-tool"       // mowers, trimmers, hoses
+  | "tools.ladder"            // ladders + safety equipment
+  | "tools.cleaning-appliance"// vacuums, steam cleaners (electrical)
   | "appliances.small"
   | "goods.furniture"
   | "goods.textiles"

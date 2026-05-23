@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Loop — Civic Impact</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --paper:#F5EFE5;
+    --ink:#1A1612;
+    --ink-soft:#5C544A;
+    --ink-faint:#8F877B;
+    --orange:#E8590C;
+    --green:#2F9E44;
+    --rule:rgba(26,22,18,0.10);
+  }
+
+  html,body{height:100%}
+  body{
+    background:#1A1612;
+    font-family:'Newsreader',Georgia,serif;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;-webkit-font-smoothing:antialiased;
+  }
+
+  .slide{
+    width:1280px;height:720px;
+    background:var(--paper);
+    position:relative;overflow:hidden;
+    box-shadow:0 40px 100px rgba(0,0,0,0.4);
+    display:grid;grid-template-rows:60px 1fr 60px;
+  }
+
+  /* Decorative loop ring — branding nod */
+  .slide::before{
+    content:'';position:absolute;
+    right:-180px;bottom:-180px;
+    width:520px;height:520px;border-radius:50%;
+    border:32px solid var(--orange);opacity:0.08;
+    z-index:0;
+  }
+  .slide::after{
+    content:'';position:absolute;
+    left:-80px;top:80px;
+    width:240px;height:240px;border-radius:50%;
+    border:18px solid var(--green);opacity:0.07;
+    z-index:0;
+  }
+
+  /* ─── Top bar ─────────────────────────────────────── */
+  .top{
+    padding:22px 56px 0;display:flex;align-items:center;justify-content:space-between;
+    z-index:2;position:relative;
+  }
+  .brand{display:flex;align-items:baseline;gap:10px}
+  .brand .the{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:18px;color:var(--ink-soft)}
+  .brand .name{font-family:'Fraunces',serif;font-weight:900;font-size:30px;letter-spacing:-0.8px;color:var(--ink);line-height:1}
+  .brand .name .o{color:var(--orange)}
+  .meta{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* ─── Stage ───────────────────────────────────────── */
+  .stage{
+    padding:4px 56px 12px;position:relative;z-index:1;
+    display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;
+    min-height:0;
+  }
+
+  /* LEFT — the problem */
+  .left{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:32px;height:2px;background:var(--orange)}
+
+  .hero-num{
+    font-family:'Fraunces',serif;font-weight:900;
+    font-size:142px;line-height:0.88;letter-spacing:-5px;
+    color:var(--ink);white-space:nowrap;
+  }
+  .hero-num .unit{
+    font-family:'Newsreader',serif;font-style:italic;font-weight:400;
+    font-size:46px;letter-spacing:-0.5px;color:var(--ink-soft);
+    margin-left:8px;
+  }
+
+  .hero-sub{
+    font-family:'Fraunces',serif;font-weight:700;font-size:24px;
+    line-height:1.2;letter-spacing:-0.6px;color:var(--ink);
+    max-width:560px;
+  }
+  .hero-sub .strike{
+    text-decoration:line-through;text-decoration-color:var(--orange);
+    text-decoration-thickness:3px;color:var(--ink-soft);
+  }
+
+  .question{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:400;
+    font-size:22px;line-height:1.25;color:var(--ink-soft);
+    border-left:4px solid var(--orange);padding:4px 0 4px 18px;
+    max-width:540px;letter-spacing:-0.3px;
+  }
+
+  /* RIGHT — the solution */
+  .right{
+    display:flex;flex-direction:column;gap:10px;
+    padding:24px 26px;
+    background:var(--ink);color:var(--paper);
+    border-radius:12px;position:relative;
+    box-shadow:0 18px 50px rgba(0,0,0,0.18);
+    min-width:0;
+  }
+  .right::before{
+    content:'';position:absolute;top:-6px;left:32px;right:32px;
+    height:4px;background:var(--orange);border-radius:2px;
+  }
+
+  .arrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);
+  }
+  .arrow::before{content:'▸ '}
+
+  .pitch{
+    font-family:'Fraunces',serif;font-weight:800;font-size:24px;
+    line-height:1.1;letter-spacing:-0.5px;color:var(--paper);
+    margin-bottom:2px;
+  }
+  .pitch .o{color:var(--orange)}
+
+  .divider{height:1px;background:rgba(245,239,229,0.15);margin:2px 0}
+
+  .stat{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .stat-n{
+    font-family:'Fraunces',serif;font-weight:900;font-size:46px;
+    line-height:0.9;letter-spacing:-1.5px;color:var(--paper);
+    flex-shrink:0;
+  }
+  .stat-n .small{font-size:22px;color:rgba(245,239,229,0.65);font-weight:700;margin-left:2px}
+  .stat-l{
+    font-family:'Newsreader',serif;font-style:italic;font-size:13.5px;
+    color:rgba(245,239,229,0.7);text-align:right;line-height:1.3;
+  }
+
+  .big-save{
+    background:var(--green);color:var(--paper);
+    border-radius:8px;padding:14px 18px;margin-top:4px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .big-save .n{
+    font-family:'Fraunces',serif;font-weight:900;font-size:48px;
+    line-height:0.9;letter-spacing:-1.5px;flex-shrink:0;
+  }
+  .big-save .n .m{font-size:30px;font-weight:700;margin-left:1px}
+  .big-save .l{
+    font-family:'Newsreader',serif;font-style:italic;font-size:13px;
+    line-height:1.3;text-align:right;opacity:0.92;
+  }
+
+  /* ─── Bottom bar ──────────────────────────────────── */
+  .bottom{
+    padding:0 56px 22px;display:flex;align-items:flex-end;justify-content:space-between;
+    z-index:2;position:relative;
+  }
+  .source{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;
+    text-transform:uppercase;color:var(--ink-faint);
+  }
+  .source strong{color:var(--ink-soft);font-weight:600}
+  .pagenum{
+    font-family:'Fraunces',serif;font-weight:700;font-size:14px;color:var(--ink-faint);
+  }
+
+  @media print{
+    body{background:white;padding:0}
+    .slide{box-shadow:none;width:100%;height:100vh}
+  }
+</style>
+</head>
+<body>
+
+<div class="slide">
+
+  <!-- TOP -->
+  <div class="top">
+    <div class="brand">
+      <span class="the">The</span>
+      <span class="name">L<span class="o">o</span><span class="o">o</span>p</span>
+    </div>
+    <div class="meta">Civic Impact · For Council</div>
+  </div>
+
+  <!-- STAGE -->
+  <div class="stage">
+
+    <!-- LEFT: PROBLEM -->
+    <div class="left">
+      <div class="eyebrow">The Problem</div>
+
+      <div class="hero-num">511,000<span class="unit">tonnes</span></div>
+
+      <div class="hero-sub">
+        Of e-waste Victoria generates every year.<br>
+        Most of it <span class="strike">illegal to bin</span>.<br>
+        Almost all of it gets binned anyway.
+      </div>
+
+      <div class="question">
+        How do we make the right path<br>as easy as the wrong one?
+      </div>
+    </div>
+
+    <!-- RIGHT: SOLUTION -->
+    <div class="right">
+      <div class="arrow">The Loop · The Answer</div>
+
+      <div class="pitch">A reuse-first wayfinder<br>for Greater Melbourne<span class="o">.</span></div>
+
+      <div class="divider"></div>
+
+      <div class="stat">
+        <div class="stat-n">140k<span class="small">t</span></div>
+        <div class="stat-l">Metro Melbourne<br>e-waste / year</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-n">10<span class="small">%</span></div>
+        <div class="stat-l">Conservative<br>utilisation target</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-n">$170<span class="small">/t</span></div>
+        <div class="stat-l">Vic landfill<br>levy avoided</div>
+      </div>
+
+      <div class="big-save">
+        <div class="n">$2.38<span class="m">M</span></div>
+        <div class="l">Saved by the community.<br>Every single year.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom">
+    <div class="source"><strong>Sources:</strong> Sustainability Victoria · Recycling Victoria Act 2021</div>
+    <div class="pagenum">01</div>
+  </div>
+
+</div>
+
+</body>
+</html>

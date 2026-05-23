@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "p2p-seed-001",
+    "title": "Solid timber bookshelf — free to good home",
+    "category": "goods.furniture",
+    "suburb": "Brunswick",
+    "status": "claimed",
+    "createdAt": "2026-05-23T00:00:00.000Z",
+    "claimedAt": "2026-05-23T05:31:01.836Z",
+    "contactEmail": "demo@loop.local"
+  },
+  {
+    "id": "p2p-seed-002",
+    "title": "Kettle (stopped heating — thermostat probably gone)",
+    "category": "ewaste.small-appliance",
+    "suburb": "Fitzroy",
+    "status": "open",
+    "createdAt": "2026-05-23T00:00:00.000Z",
+    "claimedAt": null,
+    "contactEmail": "demo@loop.local"
+  },
+  {
+    "id": "p2p-seed-003",
+    "title": "Box of mixed cables — HDMI, USB, ethernet",
+    "category": "ewaste.cables",
+    "suburb": "Carlton",
+    "status": "open",
+    "createdAt": "2026-05-23T00:00:00.000Z",
+    "claimedAt": null,
+    "contactEmail": "demo@loop.local"
+  }
+]
