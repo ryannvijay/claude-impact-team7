@@ -1,0 +1,9 @@
+id,name,lat,lon,suburb,accepted_categories,can_pat_test,hours_json,phone,source_url
+sustainability-vic-detox,"Sustainability Victoria DetoxYourHome — Brunswick collection point",-37.7669,144.9612,Brunswick,ewaste.battery|ewaste.cables,false,,1300 363 744,https://www.sustainability.vic.gov.au/detoxyourhome
+ntcrs-coburg,"NTCRS drop-off — Coburg",-37.7426,144.9601,Coburg,ewaste.phone|ewaste.small-appliance|ewaste.cables,false,,,https://www.dcceew.gov.au/environment/protection/waste/product-stewardship/television-computer-recycling-scheme
+ntcrs-richmond,"NTCRS drop-off — Richmond",-37.8197,144.9989,Richmond,ewaste.phone|ewaste.small-appliance|ewaste.cables,false,,,https://www.dcceew.gov.au/environment/protection/waste/product-stewardship/television-computer-recycling-scheme
+yarra-resource-centre,"Yarra Resource Recovery Centre",-37.8056,144.999,Richmond,ewaste.large-appliance|ewaste.small-appliance|ewaste.battery|ewaste.cables|goods.furniture,false,,(03) 9205 5555,https://www.yarracity.vic.gov.au/services/waste-and-recycling
+boroondara-hawthorn,"Boroondara — Hawthorn transfer station",-37.8221,145.0331,Hawthorn,ewaste.large-appliance|ewaste.small-appliance|ewaste.cables,false,,,https://www.boroondara.vic.gov.au/
+darebin-resource-centre,"Darebin Resource Recovery Centre",-37.7383,145.0166,Reservoir,ewaste.large-appliance|ewaste.small-appliance|ewaste.battery|ewaste.cables,false,,(03) 8470 8888,https://www.darebin.vic.gov.au/
+moreland-coburg-depot,"Merri-bek — Coburg depot",-37.7426,144.9601,Coburg,ewaste.large-appliance|ewaste.battery|ewaste.cables,false,,(03) 9240 1111,https://www.merri-bek.vic.gov.au/
+city-melbourne-degraves,"City of Melbourne — Degraves St recycling hub",-37.8163,144.9655,Melbourne,ewaste.battery|ewaste.cables,false,,,https://www.melbourne.vic.gov.au/
