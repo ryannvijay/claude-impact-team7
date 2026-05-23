@@ -1,0 +1,9 @@
+.receipt { border: 1px solid var(--rule); padding: 1rem 1.2rem; margin-top: 0.8rem; background: var(--paper-soft); position: relative; }
+.sealRow { display: flex; align-items: center; gap: 0.6rem; }
+.seal { font-size: 1.4rem; color: var(--recovery-green); }
+.title { font-family: var(--font-fraunces); font-weight: 500; font-size: 1.1rem; margin: 0; }
+.ranges { display: flex; flex-direction: column; gap: 0.6rem; margin: 0.8rem 0; }
+.mass { font-family: var(--font-newsreader); font-size: 1rem; }
+.sources { font-family: var(--font-plex-mono); font-size: 0.72rem; padding-left: 1.1rem; margin-top: 0.6rem; }
+.sources a { color: var(--ink); }
+.loading { font-family: var(--font-plex-mono); font-size: 0.78rem; color: var(--ink-muted); }

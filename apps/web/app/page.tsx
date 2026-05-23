@@ -1,5 +1,6 @@
 import styles from "./page.module.css";
 import { Masthead } from "@/components/broadsheet/Masthead";
+import { ItemPicker } from "@/components/loop/ItemPicker";
 
 export default function HomePage() {
   return (
@@ -9,7 +10,7 @@ export default function HomePage() {
         <span className={styles.dropcap}>I</span>ntercept the moment of disposal. The Loop maps Greater Melbourne&rsquo;s
         repair, reuse, and recovery ecosystem so the nearest capable place is one tap away.
       </p>
-      <p className={styles.placeholder}>Item picker lands in Phase 03.</p>
+      <ItemPicker />
     </main>
   );
 }

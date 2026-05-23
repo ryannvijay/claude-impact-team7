@@ -1,0 +1,20 @@
+.form { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+.fieldset { border: none; padding: 0; margin: 0; }
+.legend { font-family: var(--font-fraunces); font-size: 1.05rem; font-weight: 500; margin-bottom: 0.6rem; display: block; }
+
+.tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; }
+.topBtn { font-family: var(--font-fraunces); font-size: 1rem; padding: 0.8rem 1rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; text-align: left; position: relative; }
+.topBtn:hover { border-color: var(--accent); }
+.topActive { border-color: var(--accent); border-width: 2px; }
+.hero .heroTag { display: inline-block; margin-left: 0.6rem; font-family: var(--font-plex-mono); font-size: 0.62rem; padding: 0.1rem 0.35rem; background: var(--loop-orange); color: white; }
+
+.leaves { display: flex; flex-direction: column; gap: 0.4rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
+.leafLabel { font-family: var(--font-newsreader); font-size: 1rem; cursor: pointer; padding: 0.3rem 0; display: flex; gap: 0.5rem; align-items: center; }
+.leafActive { color: var(--accent); }
+
+.suburb { font-family: var(--font-fraunces); font-size: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.suburb input { font-family: var(--font-newsreader); font-size: 1.05rem; padding: 0.6rem 0.8rem; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.suburb input:focus { outline: 2px solid var(--accent); }
+
+.submit { font-family: var(--font-fraunces); font-size: 1.05rem; padding: 0.9rem 1.2rem; background: var(--accent); color: white; border: none; cursor: pointer; align-self: flex-start; }
+.submit:disabled { opacity: 0.4; cursor: not-allowed; }

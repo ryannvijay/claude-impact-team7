@@ -1,0 +1,6 @@
+.dot { font-family: var(--font-plex-mono); font-size: 0.72rem; }
+.dot::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: 0.05em; }
+.open::before     { background: var(--recovery-green); }
+.closed::before   { background: var(--ink-muted); }
+.unknown::before  { background: var(--loop-orange); }
+.dot a { color: inherit; text-decoration: underline; }

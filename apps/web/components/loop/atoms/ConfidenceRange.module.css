@@ -1,0 +1,6 @@
+.range { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.6rem 0.8rem; border-left: 4px solid var(--accent-2); background: var(--paper-soft); }
+.label  { font-family: var(--font-plex-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.figure { font-family: var(--font-fraunces); font-size: 1.7rem; font-weight: 500; color: var(--ink); }
+.num    { font-family: var(--font-plex-mono); font-feature-settings: "tnum"; }
+.unit   { font-family: var(--font-plex-mono); font-size: 0.9rem; color: var(--ink-muted); margin-left: 0.35rem; }
+.caveat { font-family: var(--font-plex-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--loop-orange); }

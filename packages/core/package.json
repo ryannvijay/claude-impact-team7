@@ -4,7 +4,10 @@
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" } },
+  "exports": {
+    ".": { "import": "./dist/index.js", "types": "./dist/index.d.ts" },
+    "./client": { "import": "./dist/client.js", "types": "./dist/client.d.ts" }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 vitest run",

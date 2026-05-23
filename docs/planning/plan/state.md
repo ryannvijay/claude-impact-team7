@@ -4,10 +4,10 @@ project_name: the-loop
 project_type: technical
 created: 2026-05-23
 last_updated: 2026-05-23
-completed_phases: [01]
+completed_phases: [01, 02, 03]
 upstream: ../2026-05-23-prd.md
 total_phases: 7
-current_phase: 01
+current_phase: 04
 status: in_progress
 ---
 
@@ -34,17 +34,17 @@ status: in_progress
 |---|-------|--------|------------|------|
 | 01 | Foundation (monorepo + tokens + `@loop/core` shell) | done | — | `phases/phase-01-foundation.md` |
 | 02 | Keystone engine (seed + routing + impact) — **GATE** | done | phase-01 | `phases/phase-02-keystone-engine.md` |
-| 03 | Web hero flow (list-only) | in_progress | phase-02 | `phases/phase-03-web-hero-list.md` |
-| 04 | Map layer (Leaflet, degrade-safe) | not_started | phase-03 | `phases/phase-04-map-layer.md` |
+| 03 | Web hero flow (list-only) | done | phase-02 | `phases/phase-03-web-hero-list.md` |
+| 04 | Map layer (Leaflet, degrade-safe) | in_progress | phase-03 | `phases/phase-04-map-layer.md` |
 | 05 | P2P give board | not_started | phase-02 | `phases/phase-05-p2p-give.md` |
 | 06 | MCP server (4 live + 2 stub tools) | not_started | phase-02 | `phases/phase-06-mcp-server.md` |
 | 07 | Extension tiles + polish + demo | not_started | phase-03, phase-04, phase-05, phase-06 | `phases/phase-07-polish-demo.md` |
 
 **Status values:** `not_started` | `in_progress` | `done` | `blocked`
 
-## Current phase: 03
+## Current phase: 04
 
-- **Goal:** Web hero flow — item picker → API route → results list. Renders `RankedDestination[]` with tier badge, distance, open/closed, PAT indicator, and the two-tier impact receipt. No map yet (Phase 04).
+- **Goal:** Map layer — Leaflet `EvidenceMap` + `LayerLegend` panel added above the results list on `/route`. Lazy-loaded, client-only, degrades to null container when geo absent or tiles blocked. Forked from sibling `EvidenceMap` pattern.
 - **Started:** 2026-05-23
 - **Blockers:** none
 
@@ -62,8 +62,9 @@ status: in_progress
 
 > _Phase 02 done 2026-05-23. Shipped: odsClient + community-repair.json (6 anchors) + official-recovery.csv (8 fallback anchors) + anchors loader + routing (tier-first, edge-case fallbacks) + impact (two-tier ranges, cited basis) + p2pStore type surface + 21 tests green — KEYSTONE GATE CLOSED. Watch for: `loadAnchors()` uses `import.meta.url` not `process.cwd()` — any later code that moves `anchors.ts` must update the relative path `../../../data/anchors`. ODS live pull returns 404 (dataset ID unverified); demo runs on hand-built fallback — document in parking lot. Next phase (03) starts at: `apps/web/components/loop/ItemPicker.tsx` + `apps/web/app/api/route/route.ts`._
 
-### Phase 03 — not started
-*(filled in on completion)*
+### Phase 03 — done
+
+> _Phase 03 done 2026-05-23. Shipped: ItemPicker (2-level, hero-tagged) + `/api/route` POST (422 out-of-bbox branch) + `/api/impact` GET + `/api/anchors` GET + 6 honesty atoms (LayerBadge, PathwayTierBadge, OpenNowBadge, FreshnessStamp, ConfidenceRange, EstimateCaveat) + DestinationCard + ImpactReceipt + ResultsColumn + `/route` page with ranked list + fallback empty-state copy. 23 tests green (21 core + 2 web). Flow A (Brunswick microwave → Tool Library rank #1 reuse, Darebin repair) and API-level fallback confirmed. Watch for: `ItemPicker` must import from `@loop/core/client` (not `@loop/core`) to avoid bundling `node:url` into the client JS — `anchors.ts` uses `node:fs/promises` which webpack rejects on the client side. Next phase (04) starts at: `apps/web/components/loop/map/EvidenceMap.tsx` + `LayerLegend.tsx`._
 
 ### Phase 04 — not started
 *(filled in on completion)*

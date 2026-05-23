@@ -1,0 +1,6 @@
+.main { max-width: 72ch; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.queryEcho { margin: 1.5rem 0 1rem; }
+.h2 { font-family: var(--font-fraunces); font-weight: 500; font-size: 1.6rem; margin: 0 0 0.4rem; }
+.h2 em { font-family: var(--font-plex-mono); font-style: normal; font-size: 1rem; color: var(--ink-muted); }
+.legend { font-family: var(--font-newsreader); font-size: 1rem; line-height: 1.5; color: var(--ink-muted); margin: 0.6rem 0; }
+.error { padding: 1rem; border-left: 4px solid var(--loop-orange); margin-top: 1rem; }

@@ -1,0 +1,5 @@
+.col { display: flex; flex-direction: column; }
+.empty { border-left: 4px solid var(--loop-orange); padding: 1rem 1.2rem; background: var(--paper-soft); }
+.empty h3 { font-family: var(--font-fraunces); margin: 0 0 0.4rem; }
+.empty p  { font-family: var(--font-newsreader); margin: 0 0 0.8rem; }
+.cta      { font-family: var(--font-plex-mono); font-size: 0.78rem; color: var(--accent); text-decoration: underline; }
