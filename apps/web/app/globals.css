@@ -1,0 +1,33 @@
+:root {
+  --loop-orange: oklch(0.66 0.18 41);      /* #E8590C — primary CTA, masthead rule, urgency */
+  --recovery-green: oklch(0.62 0.16 145);  /* #2F9E44 — preserved/diverted state, community layer badge */
+}
+
+html[data-theme="morning"] {
+  --paper: oklch(0.985 0.005 90);
+  --paper-soft: oklch(0.96 0.006 90);
+  --ink: oklch(0.22 0.02 60);
+  --ink-muted: oklch(0.46 0.02 60);
+  --rule: oklch(0.78 0.01 60);
+  --accent: var(--loop-orange);
+  --accent-2: var(--recovery-green);
+}
+
+html[data-theme="evening"] {
+  --paper: oklch(0.18 0.01 60);
+  --paper-soft: oklch(0.22 0.01 60);
+  --ink: oklch(0.94 0.01 90);
+  --ink-muted: oklch(0.72 0.01 90);
+  --rule: oklch(0.38 0.01 60);
+  --accent: oklch(0.72 0.17 41);           /* lifted loop-orange for dark mode contrast */
+  --accent-2: oklch(0.70 0.15 145);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); }
+body {
+  font-family: var(--font-newsreader), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 280ms ease, color 280ms ease;
+}
+h1, h2, h3 { font-family: var(--font-fraunces), Georgia, serif; font-weight: 580; color: var(--ink); }

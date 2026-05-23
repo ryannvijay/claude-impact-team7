@@ -1,0 +1,10 @@
+.btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-family: var(--font-plex-mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+}
+.btn:hover { color: var(--ink); border-color: var(--accent); }
