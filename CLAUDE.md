@@ -68,6 +68,7 @@ docs/planning/plan/phases/phase-NN-*.md          # 7 self-contained execution do
 - **Recharts SVG label clipping.** For `position: "right"` labels on bars filling the plot area, set `margin={{ right: 48 }}` (or wider) or labels get clipped.
 - **Next.js auto-patches tsconfig on first build.** It adds `allowJs: true` and `isolatedModules: true` — expected and harmless.
 - **Root Antigravity `.gitignore` has `packages/` and `apps/` is blocked by `build/`.** New `packages/core/` and `apps/web/` directories are ignored by the root repo. Always use `git add -f <explicit-file-paths>` (not `git add -f packages/` which picks up `node_modules/`). List each source file or directory (`src/`, `test/`, `package.json`, `tsconfig.json`) individually. Never force-add a top-level directory with `-f`.
+- **`process.cwd()` is unreliable inside vitest.** vitest sets CWD to the package directory (e.g. `packages/core/`), not the monorepo root. Any module that reads from `data/` must use `import.meta.url` to anchor the path: `resolve(dirname(fileURLToPath(import.meta.url)), "../../../data/anchors")`. Never use `resolve(process.cwd(), "data/...")` in a module that will be consumed by tests.
 - **Headless Chrome + Next.js dev server chunk 404s.** For automated screenshots, always build + `next start`, not `next dev` — HMR re-stamps chunks between load and hydration.
 
 ## Honesty rails (alignment-critical — do NOT compromise)

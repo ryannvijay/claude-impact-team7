@@ -33,8 +33,8 @@ status: in_progress
 | # | Title | Status | Depends on | File |
 |---|-------|--------|------------|------|
 | 01 | Foundation (monorepo + tokens + `@loop/core` shell) | done | — | `phases/phase-01-foundation.md` |
-| 02 | Keystone engine (seed + routing + impact) — **GATE** | in_progress | phase-01 | `phases/phase-02-keystone-engine.md` |
-| 03 | Web hero flow (list-only) | not_started | phase-02 | `phases/phase-03-web-hero-list.md` |
+| 02 | Keystone engine (seed + routing + impact) — **GATE** | done | phase-01 | `phases/phase-02-keystone-engine.md` |
+| 03 | Web hero flow (list-only) | in_progress | phase-02 | `phases/phase-03-web-hero-list.md` |
 | 04 | Map layer (Leaflet, degrade-safe) | not_started | phase-03 | `phases/phase-04-map-layer.md` |
 | 05 | P2P give board | not_started | phase-02 | `phases/phase-05-p2p-give.md` |
 | 06 | MCP server (4 live + 2 stub tools) | not_started | phase-02 | `phases/phase-06-mcp-server.md` |
@@ -42,9 +42,9 @@ status: in_progress
 
 **Status values:** `not_started` | `in_progress` | `done` | `blocked`
 
-## Current phase: 02
+## Current phase: 03
 
-- **Goal:** Build the keystone engine — anchor seed data, routing logic (`routing.ts`), and impact math (`impact.ts`). Phase 02 is a hard gate; surfaces cannot begin until these tests are green.
+- **Goal:** Web hero flow — item picker → API route → results list. Renders `RankedDestination[]` with tier badge, distance, open/closed, PAT indicator, and the two-tier impact receipt. No map yet (Phase 04).
 - **Started:** 2026-05-23
 - **Blockers:** none
 
@@ -58,8 +58,9 @@ status: in_progress
 
 > _Phase 01 done 2026-05-23. Shipped: workspace (pnpm 9 + Turbo 2) + `@loop/core` (types, taxonomy, geo, 4 spike tests green) + `@loop/web` shell with kinetic "THE LOOP" masthead, loop-orange rule, drop-cap lede, morning/evening ThemeToggle. Watch for: root Antigravity `.gitignore` has `packages/` — always use `git add -f <explicit-paths>` when committing from this monorepo; never `git add -f packages/` (picks up node_modules). Next phase (02) starts at: `scripts/refresh-anchors.ts` + `packages/core/src/anchors.ts`._
 
-### Phase 02 — not started
-*(filled in on completion)*
+### Phase 02 — done
+
+> _Phase 02 done 2026-05-23. Shipped: odsClient + community-repair.json (6 anchors) + official-recovery.csv (8 fallback anchors) + anchors loader + routing (tier-first, edge-case fallbacks) + impact (two-tier ranges, cited basis) + p2pStore type surface + 21 tests green — KEYSTONE GATE CLOSED. Watch for: `loadAnchors()` uses `import.meta.url` not `process.cwd()` — any later code that moves `anchors.ts` must update the relative path `../../../data/anchors`. ODS live pull returns 404 (dataset ID unverified); demo runs on hand-built fallback — document in parking lot. Next phase (03) starts at: `apps/web/components/loop/ItemPicker.tsx` + `apps/web/app/api/route/route.ts`._
 
 ### Phase 03 — not started
 *(filled in on completion)*
@@ -84,6 +85,8 @@ status: in_progress
 - 2026-05-23 — pre-build — E-waste hero only in demo (PRD §6 open question resolved). Tools/appliances and goods stay in the taxonomy and routing fixtures so the engine is general, but demo script + impact-table coverage focuses on e-waste.
 - 2026-05-23 — pre-build — Optional AI (Sonnet 4.6) deferred to stretch. `route_item` ships with typed-category input only. Removes API-key + network-flake risk from the timed demo.
 - 2026-05-23 — pre-build — Phase 02 stays a single phase per user override. Plan-split skill recommended a 2a/2b split for context budget; user opted for cohesion of the keystone gate.
+- 2026-05-23 — Phase 02 — Tier-first ranking confirmed by integration test on real seed. Brunswick microwave query surfaces the Tool Library (reuse/repair) above the council depot (recycle) even though depot is closer. Civic-coherence pillar holds.
+- 2026-05-23 — Phase 02 — `loadAnchors()` uses `import.meta.url` anchor for the data path (not `process.cwd()`). This is because vitest sets `cwd` to `packages/core/`, making a `process.cwd()`-relative path point to the wrong directory. Pattern to replicate in any future module that reads from `data/`.
 
 ## Open questions / parking lot
 
